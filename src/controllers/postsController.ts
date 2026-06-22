@@ -1,5 +1,7 @@
 import { Request, Response } from 'express';
+import prisma from '../prisma'
 
-export const getAllPosts = (req: Request, res: Response)=>{
-    res.json({message: 'get all posts - coming soon'})
+export const getAllPosts = async (req: Request, res: Response)=>{
+    const posts = await prisma.post.findMany();
+    res.json(posts);
 };
